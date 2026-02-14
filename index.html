@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMRITI 💘</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff4e78, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 8s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-110vh); }
+}
+
+/* Pages */
+.page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 120px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.nextBtn {
+    background: white;
+    color: #ff4d6d;
+}
+
+.suppBtn {
+    background: #ff1e56;
+    color: white;
+}
+
+.domiBtn {
+    background: gray;
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.runBtn {
+    position: relative;
+    background: black;
+    color: white;
+}
+
+/* Romantic Text */
+.romantic-name {
+    font-size: 70px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    margin-top: 40px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.big-love {
+    font-size: 90px;
+    margin-top: 30px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 20px #fff, 0 0 40px #ff4d6d;
+        transform: scale(1);
+    }
+    to {
+        text-shadow: 0 0 40px #fff, 0 0 80px #ff1e56;
+        transform: scale(1.1);
+    }
+}
+
+/* Picture */
+.love-pic {
+    width: 300px;
+    border-radius: 20px;
+    margin-top: 30px;
+    box-shadow: 0 0 30px white;
+}
+
+/* Explosion */
+.explode {
+    position: fixed;
+    font-size: 30px;
+    animation: explodeAnim 1s ease-out forwards;
+}
+
+@keyframes explodeAnim {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(3); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: yellow;
+    animation: firework 1s ease-out forwards;
+}
+
+@keyframes firework {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(8); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUTO Romantic Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="Gehra Hua (From Dhurandhar).mp3.mpeg" type="audio/mp3">
+</audio>
+
+<!-- Floating Hearts -->
+<div class="heart" style="left:10%;">❤️</div>
+<div class="heart" style="left:30%; animation-duration:6s;">💖</div>
+<div class="heart" style="left:50%; animation-duration:9s;">💕</div>
+<div class="heart" style="left:70%; animation-duration:7s;">💘</div>
+<div class="heart" style="left:90%; animation-duration:10s;">❤️</div>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+<h1>Happy Valentine's Day ❤️</h1>
+<p>You are the most beautiful part of my life.</p>
+<button class="nextBtn" onclick="nextPage(2)">Next 💌</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+<h1>I Love You ❤️</h1>
+<p>
+I love you more... <br>
+More more more... <br>
+Forever and always 💞
+</p>
+<button class="nextBtn" onclick="nextPage(3)">Next 💖</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+<h1>Forever Mine ❤️</h1>
+<p>
+Today. <br>
+Tomorrow. <br>
+Always. 💘
+</p>
+<button class="nextBtn" onclick="nextPage(4)">One More Thing 😌</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+<h1>Am I Your Valentine? ❤️</h1>
+<button class="suppBtn" onclick="goFinal()">Supp ❤️</button>
+<button class="domiBtn" disabled>Domi 🏍️</button>
+<button class="runBtn" id="runBtn">No 😜</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="page5">
+<h2 id="typing"></h2>
+<button class="nextBtn" onclick="nextPage(6)">Last Surprise 💘</button>
+</div>
+
+<!-- Page 6 -->
+<div class="page" id="page6">
+
+<div class="romantic-name">
+IMAN + SUPRITI
+</div>
+
+<div class="big-love">
+= IMRITI 💘
+</div>
+
+<img src="WhatsApp Image 2026-02-14 at 1.13.31 PM.jpeg" alt="Love Pic" class="love-pic">
+
+</div>
+
+<script>
+
+/* Force autoplay fallback */
+window.addEventListener("load", function() {
+    let music = document.getElementById("bgMusic");
+    music.play().catch(function() {
+        document.body.addEventListener("click", function() {
+            music.play();
+        }, { once: true });
+    });
+});
+
+function nextPage(pageNumber) {
+document.querySelectorAll('.page').forEach(function(page) {
+page.classList.remove('active');
+});
+document.getElementById('page' + pageNumber).classList.add('active');
+}
+
+function goFinal() {
+heartExplosion();
+fireworks();
+nextPage(5);
+typeText();
+}
+
+function heartExplosion() {
+for(let i = 0; i < 15; i++) {
+let heart = document.createElement("div");
+heart.innerHTML = "❤️";
+heart.className = "explode";
+heart.style.left = Math.random() * window.innerWidth + "px";
+heart.style.top = Math.random() * window.innerHeight + "px";
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 1000);
+}
+}
+
+function fireworks() {
+for(let i = 0; i < 20; i++) {
+let fire = document.createElement("div");
+fire.className = "firework";
+fire.style.left = Math.random() * window.innerWidth + "px";
+fire.style.top = Math.random() * window.innerHeight + "px";
+document.body.appendChild(fire);
+setTimeout(() => fire.remove(), 1000);
+}
+}
+
+function typeText() {
+let text = `You are only mine ❤️
+I am your baby 😌
+No more motorcycles 🏍️
+But u say that I am not your valentine
+And u say that your valentine is bike like domi
+but ok i accept
+I think
+Now I am your Valentine 💘`;
+
+let i = 0;
+let speed = 50;
+let target = document.getElementById("typing");
+target.innerHTML = "";
+
+function typing() {
+if (i < text.length) {
+let char = text.charAt(i);
+if (char === "\n") {
+target.innerHTML += "<br>";
+} else {
+target.innerHTML += char;
+}
+i++;
+setTimeout(typing, speed);
+}
+}
+typing();
+}
+
+let runBtn = document.getElementById("runBtn");
+runBtn.addEventListener("mouseover", function() {
+let x = Math.random() * (window.innerWidth - 100);
+let y = Math.random() * (window.innerHeight - 50);
+runBtn.style.position = "absolute";
+runBtn.style.left = x + "px";
+runBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
